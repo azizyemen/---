@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AlKhalifi Trading Co. — Cinematic Logo Reveal | شركة الخليفي للتجارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --gold: #d9b15a;
+    --gold-bright: #ffe7a8;
+    --gold-deep: #8a6a23;
+    --blue: #2f7ec8;
+    --blue-deep: #1c4f86;
+    --silver: #c9ccd1;
+    --silver-deep: #8b9099;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: 'Tajawal', 'Cairo', 'Segoe UI', sans-serif;
+  }
+
+  /* 16:9 stage, letterboxed and centered */
+  .stage-wrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+
+  .stage {
+    position: relative;
+    width: min(100vw, 177.78vh);   /* 16:9 */
+    height: min(56.25vw, 100vh);
+    background:
+      radial-gradient(120% 120% at 50% 38%, #11161d 0%, #06080b 55%, #000 100%);
+    overflow: hidden;
+  }
+
+  /* Subtle polished-metal floor reflection */
+  .floor {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 34%;
+    background: linear-gradient(180deg, rgba(40,52,66,0) 0%, rgba(28,38,50,0.55) 60%, rgba(14,20,28,0.85) 100%);
+    opacity: 0;
+    animation: floorIn 2s ease 0.3s forwards;
+    pointer-events: none;
+  }
+  @keyframes floorIn { to { opacity: 1; } }
+
+  canvas#particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* ---- Energy line ring (Scene 1) ---- */
+  .energy {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 46%; aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+  .energy svg { width: 100%; height: 100%; overflow: visible; }
+  .energy .ring {
+    fill: none;
+    stroke: url(#goldStroke);
+    stroke-width: 1.2;
+    filter: drop-shadow(0 0 6px rgba(217,177,90,0.9));
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+
+  /* ---- Rotating mechanical gears (Scene 2) ---- */
+  .gears {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .gear {
+    position: absolute;
+    transform-origin: 50% 50%;
+    filter: drop-shadow(0 0 14px rgba(217,177,90,0.35));
+  }
+  .gear svg { width: 100%; height: 100%; }
+  .g1 { width: 22%; top: 26%; left: 18%; animation: spin 14s linear infinite; }
+  .g2 { width: 14%; top: 54%; left: 30%; animation: spinR 10s linear infinite; }
+  .g3 { width: 18%; top: 22%; right: 20%; animation: spinR 12s linear infinite; }
+  .g4 { width: 12%; top: 58%; right: 26%; animation: spin 9s linear infinite; }
+  .g5 { width: 9%;  top: 40%; left: 50%; transform: translateX(-50%); animation: spin 7s linear infinite; }
+  @keyframes spin  { to { transform: rotate(360deg); } }
+  @keyframes spinR { to { transform: rotate(-360deg); } }
+  /* gears variant keeps translateX on g5 */
+  .g5.spinning { animation: spin5 7s linear infinite; }
+  @keyframes spin5 { from { transform: translateX(-50%) rotate(0); } to { transform: translateX(-50%) rotate(360deg); } }
+
+  /* ---- The logo lockup (Scene 3-5) ---- */
+  .lockup {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -52%) scale(0.86);
+    text-align: center;
+    opacity: 0;
+    width: 60%;
+  }
+  .mark {
+    width: 38%;
+    margin: 0 auto;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+  }
+  .mark svg { width: 100%; height: auto; display: block; }
+
+  .ar-title {
+    margin-top: 3.2%;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    font-weight: 900;
+    font-size: clamp(20px, 4.6vw, 64px);
+    letter-spacing: 0.5px;
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 45%, var(--gold-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+    transform: translateY(14px);
+    text-shadow: 0 2px 14px rgba(217,177,90,0.15);
+  }
+  .ar-tag {
+    margin-top: 1.2%;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    font-weight: 500;
+    font-size: clamp(11px, 1.8vw, 24px);
+    letter-spacing: 1px;
+    color: #cfd6df;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  /* Cinematic light sweep across the mark */
+  .sweep {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -52%);
+    width: 60%;
+    height: 60%;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+  }
+  .sweep::before {
+    content: "";
+    position: absolute;
+    top: -20%; bottom: -20%;
+    width: 22%;
+    left: -30%;
+    background: linear-gradient(105deg, transparent 0%, rgba(255,231,168,0.0) 35%, rgba(255,231,168,0.55) 50%, rgba(255,231,168,0.0) 65%, transparent 100%);
+    transform: skewX(-18deg);
+    filter: blur(2px);
+  }
+
+  /* Gold pulse (Scene 5) */
+  .pulse {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 10%; aspect-ratio: 1;
+    transform: translate(-50%, -52%);
+    border-radius: 50%;
+    border: 2px solid rgba(217,177,90,0.8);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Vignette + lens flare overlays */
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(110% 90% at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%);
+  }
+  .flare {
+    position: absolute;
+    top: 30%; left: 50%;
+    width: 60%; aspect-ratio: 1;
+    transform: translate(-50%,-50%);
+    background: radial-gradient(circle, rgba(255,231,168,0.18) 0%, transparent 45%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ---- Master timeline (driven by .play on .stage) ---- */
+  .stage.play .energy   { animation: energyShow 3s ease forwards; }
+  .stage.play .energy .ring { animation: dash 2.6s ease 0.2s forwards; }
+  .stage.play .gears    { animation: gearsShow 4.5s ease 1.6s forwards; }
+  .stage.play .lockup   { animation: lockupIn 2.4s cubic-bezier(.2,.7,.2,1) 5.0s forwards; }
+  .stage.play .mark     { animation: markForge 2.2s ease 5.0s forwards; }
+  .stage.play .ar-title { animation: textIn 1.4s ease 7.0s forwards; }
+  .stage.play .ar-tag   { animation: textIn 1.4s ease 7.9s forwards; }
+  .stage.play .sweep    { animation: sweepRun 2.0s ease 7.2s forwards; }
+  .stage.play .sweep::before { animation: sweepMove 1.8s ease 7.3s forwards; }
+  .stage.play .flare    { animation: flareIn 5s ease 6.5s forwards; }
+  .stage.play .pulse    { animation: pulseOut 2.6s ease 9.4s forwards; }
+  .stage.play .lockup.hero { animation: lockupIn 2.4s cubic-bezier(.2,.7,.2,1) 5.0s forwards, pushIn 4s ease 8.5s forwards; }
+
+  @keyframes energyShow { 0%{opacity:0} 20%{opacity:1} 80%{opacity:1} 100%{opacity:0} }
+  @keyframes dash { to { stroke-dashoffset: 0; } }
+  @keyframes gearsShow { 0%{opacity:0; transform:scale(1.08)} 25%{opacity:.9} 80%{opacity:.85} 100%{opacity:0; transform:scale(0.6)} }
+  @keyframes lockupIn {
+    0%   { opacity:0; transform: translate(-50%,-52%) scale(0.86); filter: blur(8px); }
+    60%  { opacity:1; }
+    100% { opacity:1; transform: translate(-50%,-52%) scale(1); filter: blur(0); }
+  }
+  @keyframes markForge {
+    0%   { filter: brightness(0.2) drop-shadow(0 0 0 rgba(217,177,90,0)); }
+    50%  { filter: brightness(1.6) drop-shadow(0 0 30px rgba(217,177,90,0.8)); }
+    100% { filter: brightness(1) drop-shadow(0 10px 30px rgba(0,0,0,0.6)); }
+  }
+  @keyframes textIn { to { opacity:1; transform: translateY(0); } }
+  @keyframes sweepRun { 0%{opacity:0} 15%{opacity:1} 100%{opacity:0} }
+  @keyframes sweepMove { from { left:-30%; } to { left:120%; } }
+  @keyframes flareIn { 0%{opacity:0} 40%{opacity:1} 100%{opacity:0.5} }
+  @keyframes pulseOut {
+    0%   { opacity:0.9; width:6%; }
+    100% { opacity:0; width:90%; }
+  }
+  @keyframes pushIn { to { transform: translate(-50%,-52%) scale(1.06); } }
+
+  /* Controls */
+  .controls {
+    position: fixed;
+    bottom: 18px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 10px;
+    z-index: 20;
+  }
+  .controls button {
+    font-family: 'Tajawal', sans-serif;
+    background: rgba(217,177,90,0.12);
+    color: var(--gold-bright);
+    border: 1px solid rgba(217,177,90,0.5);
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    backdrop-filter: blur(6px);
+    transition: background .2s, transform .1s;
+  }
+  .controls button:hover { background: rgba(217,177,90,0.22); }
+  .controls button:active { transform: scale(0.96); }
+
+  .hint {
+    position: fixed; top: 14px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.35);
+    font-size: 12px; letter-spacing: 1px;
+    z-index: 20;
+  }
+  @media (max-width: 600px) { .hint { display:none; } }
+</style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="floor"></div>
+      <canvas id="particles"></canvas>
+
+      <!-- Scene 1: energy ring -->
+      <div class="energy">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe7a8"/>
+              <stop offset="0.5" stop-color="#d9b15a"/>
+              <stop offset="1" stop-color="#8a6a23"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring" cx="100" cy="100" r="92"/>
+          <circle class="ring" cx="100" cy="100" r="74" style="animation-delay:.4s"/>
+          <circle class="ring" cx="100" cy="100" r="56" style="animation-delay:.8s"/>
+        </svg>
+      </div>
+
+      <!-- Scene 2: mechanical gears -->
+      <div class="gears" id="gears"></div>
+
+      <!-- Scene 3-5: logo lockup -->
+      <div class="lockup hero" id="lockup">
+        <div class="mark">
+          <!-- Stylized recreation of the AlKhalifi double-chevron "K" mark -->
+          <svg viewBox="0 0 260 260" aria-label="AlKhalifi mark">
+            <defs>
+              <linearGradient id="sq" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3a8bd6"/>
+                <stop offset="1" stop-color="#1c4f86"/>
+              </linearGradient>
+              <linearGradient id="goldMetal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe7a8"/>
+                <stop offset="0.45" stop-color="#d9b15a"/>
+                <stop offset="1" stop-color="#8a6a23"/>
+              </linearGradient>
+              <linearGradient id="silverMetal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f2f4f7"/>
+                <stop offset="0.5" stop-color="#c9ccd1"/>
+                <stop offset="1" stop-color="#8b9099"/>
+              </linearGradient>
+            </defs>
+            <rect x="26" y="26" width="208" height="208" rx="22" fill="url(#sq)"/>
+            <!-- outer (silver) chevron -->
+            <polyline points="196,58 104,130 196,202" fill="none" stroke="url(#silverMetal)"
+              stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- inner (gold) chevron -->
+            <polyline points="150,58 70,130 150,202" fill="none" stroke="url(#goldMetal)"
+              stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="ar-title">شركة الخليفي للتجارة</div>
+        <div class="ar-tag">رواد قطع غيار السيارات منذ عقود</div>
+      </div>
+
+      <div class="sweep"></div>
+      <div class="pulse"></div>
+      <div class="flare"></div>
+      <div class="vignette"></div>
+    </div>
+  </div>
+
+  <div class="hint">CINEMATIC LOGO REVEAL · 16:9 · ~11s</div>
+  <div class="controls">
+    <button id="replay">▶ Replay / إعادة</button>
+  </div>
+
+<script>
+  /* ---------- Build gear SVGs ---------- */
+  function gearSVG(teeth, fill) {
+    const r = 46, ri = 30, tw = 8;
+    let pts = "";
+    const step = (Math.PI * 2) / teeth;
+    for (let i = 0; i < teeth; i++) {
+      const a = i * step;
+      const a2 = a + step / 2;
+      const ro = r;
+      pts += `${50 + Math.cos(a) * ro},${50 + Math.sin(a) * ro} `;
+      pts += `${50 + Math.cos(a + step*0.18) * (ro+tw)},${50 + Math.sin(a + step*0.18) * (ro+tw)} `;
+      pts += `${50 + Math.cos(a2 - step*0.18) * (ro+tw)},${50 + Math.sin(a2 - step*0.18) * (ro+tw)} `;
+      pts += `${50 + Math.cos(a2) * ro},${50 + Math.sin(a2) * ro} `;
+    }
+    return `<svg viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="${fill}" cx="0.4" cy="0.35" r="0.8">
+          <stop offset="0" stop-color="#5a6470"/>
+          <stop offset="0.7" stop-color="#2b333d"/>
+          <stop offset="1" stop-color="#161b21"/>
+        </radialGradient>
+      </defs>
+      <polygon points="${pts}" fill="url(#${fill})" stroke="rgba(217,177,90,0.55)" stroke-width="1"/>
+      <circle cx="50" cy="50" r="${ri}" fill="#10141a" stroke="rgba(217,177,90,0.4)" stroke-width="1.5"/>
+      <circle cx="50" cy="50" r="9" fill="#0a0d11" stroke="rgba(201,204,209,0.3)" stroke-width="1"/>
+    </svg>`;
+  }
+  const gears = document.getElementById('gears');
+  const defs = [['g1',12],['g2',9],['g3',11],['g4',8],['g5',10]];
+  defs.forEach(([cls, teeth], i) => {
+    const d = document.createElement('div');
+    d.className = 'gear ' + cls + (cls === 'g5' ? ' spinning' : '');
+    d.innerHTML = gearSVG(teeth, 'gg' + i);
+    gears.appendChild(d);
+  });
+
+  /* ---------- Particle system ---------- */
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    W = canvas.width = rect.width * devicePixelRatio;
+    H = canvas.height = rect.height * devicePixelRatio;
+  }
+  window.addEventListener('resize', resize);
+
+  function makeParticles() {
+    particles = [];
+    const n = 110;
+    for (let i = 0; i < n; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        z: Math.random() * 0.8 + 0.2,
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: (Math.random() - 0.5) * 0.12,
+        r: Math.random() * 1.6 + 0.4,
+        tw: Math.random() * Math.PI * 2,
+        gold: Math.random() > 0.45
+      });
+    }
+  }
+
+  let startTime = null;
+  function draw(t) {
+    if (!startTime) startTime = t;
+    const elapsed = (t - startTime) / 1000;
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W / 2, cy = H * 0.46;
+    // convergence pull during scene 3 (5s-7s)
+    const pull = elapsed > 5 && elapsed < 7.5 ? (elapsed - 5) / 2.5 : 0;
+
+    for (const p of particles) {
+      p.tw += 0.03;
+      p.x += p.vx * p.z * devicePixelRatio;
+      p.y += p.vy * p.z * devicePixelRatio;
+
+      if (pull > 0) {
+        p.x += (cx - p.x) * 0.012 * pull;
+        p.y += (cy - p.y) * 0.012 * pull;
+      }
+
+      // wrap
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+
+      const flick = 0.5 + 0.5 * Math.sin(p.tw);
+      const rad = p.r * p.z * devicePixelRatio * (1 + flick * 0.6);
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 4);
+      const col = p.gold ? '217,177,90' : '201,204,209';
+      g.addColorStop(0, `rgba(${col},${0.7 * flick * p.z})`);
+      g.addColorStop(1, `rgba(${col},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, rad * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  /* ---------- Play control ---------- */
+  const stage = document.getElementById('stage');
+  function play() {
+    stage.classList.remove('play');
+    startTime = null;
+    void stage.offsetWidth; // reflow
+    stage.classList.add('play');
+  }
+  document.getElementById('replay').addEventListener('click', play);
+
+  resize();
+  makeParticles();
+  requestAnimationFrame(draw);
+  // autostart shortly after fonts/layout settle
+  setTimeout(play, 400);
+</script>
+</body>
+</html>
